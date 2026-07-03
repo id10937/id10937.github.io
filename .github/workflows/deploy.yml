@@ -24,6 +24,8 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run build
+        env:
+          DEPLOY_BASE: /fundx/
       # SPA fallback so client-side routes (/auth, /home, …) work on hard refresh
       - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
